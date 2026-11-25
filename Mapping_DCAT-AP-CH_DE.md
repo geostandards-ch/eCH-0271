@@ -12,51 +12,66 @@ Dieses Mapping basiert auf der Transformationsdatei **dcat-ap-ch-core-dataset.xs
 ### Anzeigekonventionen
 
 - Elemente in **Fettdruck** : obligatorische Elemente (DCAT-AP-CH)
-- Normale Elemente : optionale oder empfehlenswerte Elemente
+- Normale Elemente : optionale Elemente
 - *Elemente in Kursivdruck* : Beziehungen zu anderen Ressourcen oder spezielle Bedingungen
+- In der Spalte **Verbindlichkeit** kennzeichnet *(Beziehung)* einen Beziehungseintrag
 
 ## J.1 DCAT-AP-CH Dataset
 
 Ein Dataset ist die zentrale Ressource in DCAT-AP-CH. Dieser Abschnitt zeigt, wie Dataset-Elemente in DCAT-AP-CH zu eCH-0271 gemäß der in dcat-ap-ch-core-dataset.xsl definierten Transformation zugeordnet werden.
 
-| Status | DCAT-AP-CH Metadaten | Eigenschaft | Quelle eCH-0271 |
+| Metadaten | DCAT-AP-CH | eCH-0271 | Verbindlichkeit |
 |---|---|---|---|
-| **Obligatorisch** | **Identifier** | `dct:identifier` | `mdb:metadataIdentifier > mcc:code` |
-| **Obligatorisch** | **Titel** | `dct:title` | `mdb:identificationInfo > mri:citation > cit:title` *(mehrsprachig)* |
-| **Obligatorisch** | **Beschreibung** | `dct:description` | `mdb:identificationInfo > mri:abstract` *(mehrsprachig)* |
-| **Obligatorisch** | **Herausgeber/Verantwortlicher für Veröffentlichung** | `dct:publisher` | `mdb:identificationInfo > pointOfContact > CI_Responsibility` *(Rolle = « publisher »)* |
-| **Obligatorisch** | **Kontaktstelle** | `dcat:contactPoint` | `mdb:identificationInfo > pointOfContact > CI_Responsibility` *(Rolle = « pointOfContact »)* |
-| **Obligatorisch** | **Veröffentlichungsdatum** | `dct:issued` | `mdb:identificationInfo > mri:citation > cit:date` *(Typ = « publication » oder « creation »)* |
-| **Obligatorisch** | **Änderungsdatum** | `dct:modified` | `mdb:identificationInfo > mri:citation > cit:date` *(Typ = « revision »)* |
-| **Obligatorisch** | **Thema/Kategorie** | `dcat:theme` | `mdb:identificationInfo > topicCategory` |
-| Empfehlswert | Zielseite | `dcat:landingPage` | `mdb:identificationInfo > mri:citation > cit:onLineResource > cit:linkage` |
-| Empfehlswert | Sprachen | `dct:language` | `mdb:defaultLocale > lan:language` und `mdb:otherLocale > lan:language` |
-| Optionnal | Stichwörter | `dcat:keyword` | `mdb:identificationInfo > descriptiveKeywords > MD_Keywords` |
-| Optionnal | Räumliche Ausdehnung | `dct:spatial` | `mdb:identificationInfo > extent > EX_GeographicBoundingBox` |
-| Optionnal | Zeitliche Ausdehnung | `dct:temporal` | `mdb:identificationInfo > extent > EX_TemporalExtent` *(mit startDate und endDate)* |
-| Optionnal | Aktualisierungshäufigkeit | `dct:accrualPeriodicity` | `mdb:identificationInfo > maintenanceInformation > MD_MaintenanceInformation.maintenanceAndUpdateFrequency` |
-| **Obligatorisch** | **Distribution** | *`dcat:distribution`* | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` |
-| Optionnal | Beziehung zu anderen Ressourcen | *`dcat:qualifiedRelation`* | *Zugehörige Beziehungen im Katalog* |
-| Optionnal | Konformität mit Standards | `dct:conformsTo` | `mdb:identificationInfo > spatialRepresentationInfo > MD_SpatialRepresentation` |
+| Titel | `dct:title` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.title` | **Verpflichtend** |
+| Beschreibung | `dct:description` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.abstract` | **Verpflichtend** |
+| Kontakt | `dcat:contactPoint` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.pointOfContact > CI_Responsibility` *(CI_RoleCode = pointOfContact)* | **Verpflichtend** |
+| *Herausgeber* | `dct:publisher` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.pointOfContact > CI_Responsibility` *(CI_RoleCode = publisher)* | **Verpflichtend** (Beziehung) |
+| Eindeutiger Ressourcenbezeichner | `dct:identifier` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.identifier > MD_Identifier.code` | **Verpflichtend** |
+| Kategorie | `dcat:theme` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.topicCategory > MD_TopicCategoryCode` | **Verpflichtend** |
+| Schlagwort | `dct:keyword` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.descriptiveKeywords > MD_Keywords` | Optional |
+| Startseite | `dcat:landingPage` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.onLineResource > CI_OnlineResource.linkage` | Optional |
+| Sprachen | `dct:language` | `mdb:defaultLocale > lan:language` und `mdb:otherLocale > lan:language` | Optional |
+| Veröffentlichungsdatum | `dct:issued` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.date` *(CI_DateTypeCode = publication oder creation)* | **Verpflichtend** |
+| Aktualisierungsdatum | `dct:modified` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.date` *(CI_DateTypeCode = revision)* | **Verpflichtend** |
+| *Räumliche Abdeckung* | `dct:spatial` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.extent > EX_Extent.geographicElement > EX_GeographicExtent > EX_GeographicBoundingBox` | Optional (Beziehung) |
+| *Zeitliche Abdeckung* | `dct:temporal` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.extent > EX_Extent.temporalElement > EX_TemporalExtent` *(mit startDate und endDate)* | Optional (Beziehung) |
+| Aktualisierungshäufigkeit | `dct:accrualPeriodicity` | `mdb:identificationInfo > maintenanceInformation > MD_MaintenanceInformation.maintenanceAndUpdateFrequency` | Optional |
+| *Distribution* | `dcat:distribution` | `CHE_MD_Metadata.distributionInfo` | **Verpflichtend** (Beziehung) |
+| Beziehung zu anderen Ressourcen | *`dcat:qualifiedRelation`* | *Zugehörige Beziehungen im Katalog* | Optional |
+| Konformität mit Standards | `dct:conformsTo` | `mdb:identificationInfo > spatialRepresentationInfo > MD_SpatialRepresentation` | Optional |
 
 ## J.2 DCAT-AP-CH Distribution
 
 Eine Distribution beschreibt einen spezifischen Zugang zu einem Dataset. Dieser Abschnitt zeigt, wie eCH-0271-Distributionen zu DCAT-AP-CH zugeordnet werden. Distributionen werden nur für Online-Ressourcen (onLine) erstellt, die Geodatenformaten entsprechen.
 
-| Status | DCAT-AP-CH Metadaten | Eigenschaft | Quelle eCH-0271 |
+| Metadaten | DCAT-AP-CH | eCH-0271 | Verbindlichkeit |
 |---|---|---|---|
-| **Obligatorisch** | **Zugriffs-URL** | `dcat:accessURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > cit:linkage` |
-| Konditional | Download-URL | `dcat:downloadURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > cit:linkage` *(wenn das Protokoll mit « WWW:DOWNLOAD » beginnt)* |
-| Empfehlswert | Titel | `dct:title` | `mdb:distributionInfo > MD_Distribution.transferOptions > cit:name` |
-| Optionnal | Beschreibung | `dct:description` | `mdb:distributionInfo > MD_Distribution.transferOptions > cit:description` |
-| Empfehlswert | Format | `dct:format` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.distributionFormat` *(abgeleitet vom Protokoll/URL)* |
-| Empfehlswert | IANA-Medientyp | `dcat:mediaType` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` *(abgeleitet vom Protokoll)* |
-| **Obligatorisch** | **Rechte/Lizenz** | `dct:license` `dct:rights` | `mdb:identificationInfo > resourceConstraints > CHE_MD_LegalConstraints.otherConstraints` |
-| Empfehlswert | Veröffentlichungsdatum | `dct:issued` | `mdb:identificationInfo > mri:citation > cit:date` *(Typ = « publication » oder « creation »)* |
-| Empfehlswert | Änderungsdatum | `dct:modified` | `mdb:identificationInfo > mri:citation > cit:date` *(Typ = « revision »)* |
-| Empfehlswert | Sprachen | `dct:language` | `mdb:defaultLocale > lan:language` und `mdb:otherLocale > lan:language` |
+| Zugangs-URL | `dcat:accessURL` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > CI_OnlineResource` | **Verpflichtend** |
+| Download-URL | `dcat:downloadURL` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > CI_OnlineResource.linkage` *(wenn das Protokoll mit « WWW:DOWNLOAD » beginnt)* | Optional |
+| *Lizenz* | `dct:license` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.resourceConstraints > CHE_MD_LegalConstraints.otherConstraints` | **Verpflichtend** (Beziehung) |
+| Titel | `dct:title` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.title` | Optional |
+| Beschreibung | `dct:description` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.description` | Optional |
+| Format | `dct:format` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.distributionFormat` *(abgeleitet vom Protokoll/URL)* | Optional |
+| IANA-Medientyp | `dcat:mediaType` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` *(abgeleitet vom Protokoll)* | Optional |
+| Verfügbarkeit | `dcatap:availability` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.status > MD_ProgressCode` | Optional |
+| Veröffentlichungsdatum | `dct:issued` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.date` *(CI_DateTypeCode = publication oder creation)* | Optional |
+| Aktualisierungsdatum | `dct:modified` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.date` *(CI_DateTypeCode = revision)* | Optional |
+| Sprachen | `dct:language` | `mdb:defaultLocale > lan:language` und `mdb:otherLocale > lan:language` | Optional |
+| Nutzungsbestimmungen | `dct:rights` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.resourceConstraints` | Optional |
 
-## J.3 Erkannte Datenformate
+## J.3 DCAT-AP-CH Service
+
+| Metadaten | DCAT-AP-CH | eCH-0271 | Verbindlichkeit |
+|---|---|---|---|
+| Titel | `dct:title` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.citation > CI_Citation.title` | **Verpflichtend** |
+| URL des Endpunktes | `dcat:endPointURL` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > CI_OnlineResource.linkage` oder `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.containsOperations > SV_OperationMetadata.connectPoint > CI_OnLineResource.linkage` | **Verpflichtend** |
+| Kontakt | `dcat:contactPoint` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.pointOfContact > CI_Responsibility` *(CI_RoleCode = pointOfContact)* | Optional |
+| *Herausgeber* | `dct:publisher` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.pointOfContact > CI_Responsibility` *(CI_RoleCode = publisher)* | Optional (Beziehung) |
+| Beschreibung des Endpunktes | `dcat:endPointDescription` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > CI_OnlineResource.description` oder `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.containsOperations > SV_OperationMetadata.operationDescription` *(mit operationName = GetCapabilities)* | Optional |
+| *Gelieferte Datensätze* | `dcat:servesDataset` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.operatesOn` | Optional (Beziehung) |
+| *Lizenz* | `dct:license` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.resourceConstraints > CHE_MD_LegalConstraints.otherConstraints` | Optional (Beziehung) |
+
+## J.4 Erkannte Datenformate
 
 DCAT-AP-CH-Distributionen werden nur für die folgenden Protokolle/Formate erstellt (wie in dcat-ap-ch-core-dataset.xsl definiert):
 

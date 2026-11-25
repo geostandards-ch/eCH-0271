@@ -13,60 +13,59 @@ INSPIRE ist eine europäische Richtlinie zur Schaffung einer interoperablen Geod
 ### Anzeigekonventionen
 
 - Elemente in **Fettdruck** : obligatorische Elemente gemäß INSPIRE
-- Normale Elemente : optionale oder empfehlenswerte Elemente
+- Normale Elemente : optionale Elemente
 - *Elemente in Kursivdruck* : Beziehungen zu anderen Ressourcen oder spezielle Bedingungen
+- In der Spalte **Verbindlichkeit** kennzeichnet *(Beziehung)* einen Beziehungseintrag
 
-## H.1 INSPIRE-Metadatenelemente
+## H.1 Geodatensätze
 
 Die folgende Tabelle listet die obligatorischen Metadatenelemente gemäß INSPIRE-Richtlinie und ihre Entsprechungen in eCH-0271 (ISO 19115-3).
 
-| Status | INSPIRE-Element | GeoDCAT-AP Eigenschaft | Quelle eCH-0271 |
+| INSPIRE Metadaten | GeoDCAT-AP | eCH-0271 | Verbindlichkeit |
 |---|---|---|---|
-| **Obligatorisch** | **Titel** | `dct:title` | `mdb:identificationInfo > mri:citation > cit:title` *(mehrsprachig)* |
-| **Obligatorisch** | **Zusammenfassung** | `dct:description` | `mdb:identificationInfo > mri:abstract` *(mehrsprachig)* |
-| **Obligatorisch** | **Thematische Klassifizierung** | `dcat:theme` | `mdb:identificationInfo > topicCategory` |
-| **Obligatorisch** | **Schlüsselwort** | `dcat:keyword` | `mdb:identificationInfo > descriptiveKeywords > MD_Keywords` |
-| **Obligatorisch** | **Räumliche Ausdehnung** | `dct:spatial` | `mdb:identificationInfo > extent > EX_GeographicBoundingBox` |
-| **Obligatorisch** | **Sprache** | `dct:language` | `mdb:defaultLocale > lan:language` und `mdb:otherLocale > lan:language` |
-| **Obligatorisch** | **Erstellung/Veröffentlichungsdatum** | `dct:issued` | `mdb:identificationInfo > mri:citation > cit:date` *(Typ = « publication » oder « creation »)* |
-| **Obligatorisch** | **Änderungsdatum** | `dct:modified` | `mdb:identificationInfo > mri:citation > cit:date` *(Typ = « revision »)* |
-| **Obligatorisch** | **Kontaktstelle** | `dcat:contactPoint` | `mdb:identificationInfo > pointOfContact > CI_Responsibility` |
-| **Obligatorisch** | **Konformität** | `dct:conformsTo` | `mdb:identificationInfo > spatialRepresentationInfo` *(ISO 19115-3)* |
-| **Obligatorisch** | **Zugangs- und Nutzungsbedingungen** | `dct:accessRights` `dct:license` | `mdb:identificationInfo > resourceConstraints > CHE_MD_LegalConstraints` |
-| **Obligatorisch** | **Verantwortlicher für Metadaten** | `dcat:contactPoint` | `mdb:contact > CI_Responsibility` |
-| **Obligatorisch** | **Metadaten-Datum** | `dct:issued` | `mdb:dateInfo > cit:date` |
-| **Obligatorisch** | **Hierarchische Ebene** | *`dcat:type`* | `mdb:hierarchyLevel > MD_ScopeCode` |
-| Empfehlswert | Eindeutiger Identifikator | `dct:identifier` | `mdb:metadataIdentifier > mcc:code` |
-| Empfehlswert | Zeitliche Ausdehnung | `dct:temporal` | `mdb:identificationInfo > extent > EX_TemporalExtent` *(mit startDate und endDate)* |
-| Empfehlswert | Koordinatensystem | *`dct:conformsTo`* | `mdb:identificationInfo > spatialRepresentationInfo > MD_GridSpatialRepresentation` |
-| Optionnal | Aktualisierungshäufigkeit | `dct:accrualPeriodicity` | `mdb:identificationInfo > maintenanceInformation > MD_MaintenanceInformation.maintenanceAndUpdateFrequency` |
-| Optionnal | Herausgeber/Produzent | `dct:publisher` | `mdb:identificationInfo > mri:credit` oder `mdb:identificationInfo > pointOfContact > CI_Responsibility` *(Rolle = « publisher »)* |
-| Optionnal | Einschränkung des öffentlichen Zugriffs | `dct:accessRights` | `mdb:identificationInfo > resourceConstraints > MD_RestrictionCode` |
+| Ressourcenbezeichnung | `dct:title` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.title` | **Verpflichtend** |
+| Ressourcenüberblick | `dct:description` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.abstract` | **Verpflichtend** |
+| Ressourcenart | `dct:type` | `CHE_MD_Metadata.metadataScope > MD_MetadataScope.resourceScope` | **Verpflichtend** |
+| Ressourcenverweis | `dcat:landingPage`, `dcat:accessURL` oder `foaf:page` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.onLineResource > CI_OnlineResource.linkage` | Optional |
+| Eindeutiger Ressourcenbezeichner | `dct:identifier` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.identifier > MD_Identifier` | Optional |
+| Ressourcensprache | `dct:language` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.defaultLocale > PT_Locale` | **Verpflichtend** |
+| Themenkategorie | `dct:subject` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.topicCategory > MD_TopicCategoryCode` | **Verpflichtend** |
+| Schlüsselwort | `dcat:keyword` oder `dcat:theme` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.descriptiveKeywords > MD_Keywords` | **Verpflichtend** |
+| Geografisches Begrenzungsrechteck | `dct:spatial` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.extent > EX_Extent.geographicElement > EX_GeographicExtent > EX_GeographicBoundingBox` | **Verpflichtend** |
+| Zeitbezug | `dct:temporal` oder `dct:issued` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.extent > EX_Extent.temporalElement > EX_TemporalExtent` | Optional |
+| Herkunft | `dct:provenance` | `CHE_MD_Metadata.resourceLineage > LI_Lineage.statement` | Optional |
+| Räumliche Auflösung | `dcat:spatialResolutionInMeters` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.spatialResolution > MD_Resolution.distance` | Optional |
+| Übereinstimmung | `dct:conformsTo` | `CHE_MD_Metadata.dataQualityInfo > DQ_DataQuality.report > DQ_DomainConsistency.result > DQ_ConformanceResult` | **Verpflichtend** |
+| Zugangs- und Nutzungsbedingungen | `dct:license` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.resourceConstraints > CHE_MD_LegalConstraints.useConstraints` | **Verpflichtend** |
+| Beschränkungen des öffentlichen Zugangs | `dct:accessRights` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.resourceConstraints > CHE_MD_LegalConstraints.accessConstraints` | **Verpflichtend** |
+| Zuständige Stelle | `dct:publisher` oder `dcat:contactPoint` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.pointOfContact > CI_Responsibility` | Optional |
+| Kontakt für die Metadaten | Siehe «Zuständige Stelle» | `CHE_MD_Metadata.contact > CI_Responsibility` | **Verpflichtend** |
+| Datum der Metadaten | `dct:modified` | `CHE_MD_Metadata.dateInfo` | **Verpflichtend** |
+| Sprache der Metadaten | `dct:language` | `CHE_MD_Metadata.defaultLocale > PT_Locale` | **Verpflichtend** |
 
-## H.2 Verteilungselemente
+## H.2 Geodatendienste
 
 Distributionen beschreiben die Zugriffsmöglichkeiten auf Geodaten (Web-Services, herunterladbare Dateien usw.).
 
-| Status | Verteilungselement | GeoDCAT-AP Eigenschaft | Quelle eCH-0271 |
+| INSPIRE Metadaten | GeoDCAT-AP | eCH-0271 | Verbindlichkeit |
 |---|---|---|---|
-| **Obligatorisch** | **Zugriffs-URL** | `dcat:accessURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > cit:linkage` |
-| Empfehlswert | Dateiformat | `dct:format` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.distributionFormat` |
-| Empfehlswert | MIME-Typ | `dcat:mediaType` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` *(abgeleitet vom Protokoll)* |
-| Optionnal | Servicebeschreibung | `dct:description` | `mdb:distributionInfo > MD_Distribution.transferOptions > cit:description` |
-| Optionnal | Lizenz | `dct:license` | `mdb:identificationInfo > resourceConstraints > CHE_MD_LegalConstraints` |
-
-## H.3 INSPIRE-Webservices
-
-OGC-Webservices (WMS, WFS, WCS usw.) spielen eine zentrale Rolle in INSPIRE für den Zugriff auf Geodaten.
-
-| Service-Typ | GeoDCAT-AP Eigenschaft | Quelle eCH-0271 | Beschreibung |
-|---|---|---|---|
-| **WMS** *(Web Map Service)* | `dcat:accessURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` | Ermöglicht Visualisierung der Daten in Kartenform |
-| **WFS** *(Web Feature Service)* | `dcat:accessURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` | Ermöglicht Download von Vektordaten |
-| **WCS** *(Web Coverage Service)* | `dcat:accessURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` | Ermöglicht Download von Raster-/Rasterdaten |
-| **CSW** *(Catalog Service for the Web)* | `dcat:accessURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` | Ermöglicht Entdeckung von INSPIRE-Webservices |
-
----
+| Ressourcenbezeichnung | `dct:title` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.citation > CI_Citation.title` | **Verpflichtend** |
+| Ressourcenüberblick | `dct:description` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.abstract` | **Verpflichtend** |
+| Ressourcenart | `dct:type` | `CHE_MD_Metadata.metadataScope > MD_MetadataScope.resourceScope` | **Verpflichtend** |
+| Ressourcenverweis | `dcat:endpointDescription`, `dcat:accessURL` oder `dcat:endpointURL` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > CI_OnlineResource` | **Verpflichtend** |
+| Gekoppelte Ressource | `dcat:servesDataset` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.operatesOn` | Optional |
+| Art des Geodatendienstes | `dct:type` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.serviceType` | **Verpflichtend** |
+| Schlüsselwort | `dcat:keyword` oder `dcat:theme` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.descriptiveKeywords > MD_Keywords` | Optional |
+| Geografisches Begrenzungsrechteck | `dct:spatial` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.extent > EX_Extent.geographicElement > EX_GeographicExtent > EX_GeographicBoundingBox` | **Verpflichtend** |
+| Zeitbezug | `dct:temporal` oder `dct:issued` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.extent > EX_Extent.temporalElement > EX_TemporalExtent` | Optional |
+| Räumliche Auflösung | `dcat:spatialResolutionInMeters` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification > MD_Resolution.distance` | Optional |
+| Übereinstimmung | `dct:conformsTo` | `CHE_MD_Metadata.dataQualityInfo > DQ_DataQuality.report > DQ_DomainConsistency.result > DQ_ConformanceResult` | **Verpflichtend** |
+| Zugangs- und Nutzungsbedingungen | `dct:license` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.resourceConstraints > CHE_MD_LegalConstraints.useConstraints` | **Verpflichtend** |
+| Beschränkungen des öffentlichen Zugangs | `dct:accessRights` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.resourceConstraints > CHE_MD_LegalConstraints.accessConstraints` | **Verpflichtend** |
+| Zuständige Stelle | `dct:publisher` oder `dcat:contactPoint` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.pointOfContact > CI_Responsibility` | Optional |
+| Kontakt für die Metadaten | Siehe «Zuständige Stelle» | `CHE_MD_Metadata.contact > CI_Responsibility` | **Verpflichtend** |
+| Datum der Metadaten | `dct:modified` | `CHE_MD_Metadata.dateInfo` | **Verpflichtend** |
+| Sprache der Metadaten | `dct:language` | `CHE_MD_Metadata.defaultLocale > PT_Locale` | **Verpflichtend** |
 
 ## Referenzen
 

@@ -12,65 +12,51 @@ DCAT-AP est un profil d'application simplifié de DCAT pour les catalogues de do
 ### Conventions d'affichage
 
 - Éléments en **gras** : éléments obligatoires selon DCAT-AP
-- Éléments normaux : éléments optionnels ou recommandés
+- Éléments normaux : éléments optionnels
 - *Éléments en italique* : relations vers d'autres ressources ou conditions spéciales
+- Dans la colonne **Statut**, la mention *(Relation)* indique qu'un élément est une relation
 
-## I.1 Éléments de Dataset DCAT-AP
+## I.1 DCAT-AP Dataset
 
 Un Dataset (ensemble de données) est la ressource centrale dans DCAT-AP.
 
-| Statut | Élément DCAT-AP | Propriété RDF | Source eCH-0271 |
+| Métadonnées | DCAT-AP | eCH-0271 | Statut |
 |---|---|---|---|
-| **Obligatoire** | **Titre** | `dct:title` | `mdb:identificationInfo > mri:citation > cit:title` *(multilingue)* |
-| **Obligatoire** | **Description** | `dct:description` | `mdb:identificationInfo > mri:abstract` *(multilingue)* |
-| **Obligatoire** | **Éditeur/Responsable de publication** | `dct:publisher` | `mdb:identificationInfo > pointOfContact > CI_Responsibility` *(rôle = « publisher »)* |
-| **Obligatoire** | **Thème/Catégorie** | `dcat:theme` | `mdb:identificationInfo > topicCategory` |
-| **Obligatoire** | **Distribution** | *`dcat:distribution`* | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` |
-| Recommandé | Identificateur unique | `dct:identifier` | `mdb:metadataIdentifier > mcc:code` |
-| Recommandé | Mot-clé | `dcat:keyword` | `mdb:identificationInfo > descriptiveKeywords > MD_Keywords` |
-| Recommandé | Langue | `dct:language` | `mdb:defaultLocale > lan:language` et `mdb:otherLocale > lan:language` |
-| Recommandé | Date de publication | `dct:issued` | `mdb:identificationInfo > mri:citation > cit:date` *(type = « publication » ou « creation »)* |
-| Recommandé | Date de modification | `dct:modified` | `mdb:identificationInfo > mri:citation > cit:date` *(type = « revision »)* |
-| Recommandé | Étendue spatiale | `dct:spatial` | `mdb:identificationInfo > extent > EX_GeographicBoundingBox` |
-| Recommandé | Étendue temporelle | `dct:temporal` | `mdb:identificationInfo > extent > EX_TemporalExtent` *(avec startDate et endDate)* |
-| Optionnel | Point de contact | `dcat:contactPoint` | `mdb:identificationInfo > pointOfContact > CI_Responsibility` *(rôle = « pointOfContact »)* |
-| Optionnel | Fréquence de mise à jour | `dct:accrualPeriodicity` | `mdb:identificationInfo > maintenanceInformation > MD_MaintenanceInformation.maintenanceAndUpdateFrequency` |
-| Optionnel | Conditions d'accès et d'utilisation | `dct:accessRights` `dct:license` | `mdb:identificationInfo > resourceConstraints > CHE_MD_LegalConstraints` |
-| Optionnel | Relation avec autres ressources | *`dcat:relation`* | *Relations associées dans le catalogue* |
-| Optionnel | Conformité aux normes | `dct:conformsTo` | `mdb:identificationInfo > spatialRepresentationInfo > MD_SpatialRepresentation` |
+| Intitulé de la ressource | `dct:title` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.title` | **Obligatoire** |
+| Résumé de la ressource | `dct:description` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.abstract` | **Obligatoire** |
+| Catégorie thématique | `dcat:theme` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.topicCategory > MD_TopicCategoryCode` | **Obligatoire** |
+| Mots clés | `dcat:keyword` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.descriptiveKeywords > MD_Keywords` | Optionnel |
+| Organisation responsable | `dcat:contactPoint` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.pointOfContact > CI_Responsibility` *(CI_RoleCode = pointOfContact)* | Optionnel |
+| *Référence spatiale* | `dct:spatial` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.extent > EX_Extent.geographicElement > EX_GeographicExtent > EX_GeographicBoundingBox` | Optionnel (Relation) |
+| *Référence temporelle* | `dct:temporal` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.extent > EX_Extent.temporalElement > EX_TemporalExtent` | Optionnel (Relation) |
+| *Responsable de la publication* | `dct:publisher` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.pointOfContact > CI_Responsibility` *(CI_RoleCode = publisher)* | **Obligatoire** (Relation) |
+| *Distribution* | `dcat:distribution` | `CHE_MD_Metadata.distributionInfo` | **Obligatoire** (Relation) |
 
-## I.2 Éléments de Distribution DCAT-AP
+## I.2 DCAT-AP Distribution
 
 Une Distribution décrit un accès spécifique à un Dataset (fichier téléchargeable, service web, etc.).
 
-| Statut | Élément Distribution | Propriété RDF | Source eCH-0271 |
+| Métadonnées | DCAT-AP | eCH-0271 | Statut |
 |---|---|---|---|
-| **Obligatoire** | **URL d'accès** | `dcat:accessURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > cit:linkage` |
-| Recommandé | Format | `dct:format` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.distributionFormat` |
-| Recommandé | Type MIME (IANA) | `dcat:mediaType` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine` *(dérivé du protocole)* |
-| Recommandé | Licence | `dct:license` | `mdb:identificationInfo > resourceConstraints > CHE_MD_LegalConstraints` |
-| Optionnel | Titre | `dct:title` | `mdb:distributionInfo > MD_Distribution.transferOptions > cit:name` |
-| Optionnel | Description | `dct:description` | `mdb:distributionInfo > MD_Distribution.transferOptions > cit:description` |
-| Optionnel | Date de publication | `dct:issued` | `mdb:identificationInfo > mri:citation > cit:date` *(type = « publication » ou « creation »)* |
-| Optionnel | Date de modification | `dct:modified` | `mdb:identificationInfo > mri:citation > cit:date` *(type = « revision »)* |
-| Optionnel | Langue | `dct:language` | `mdb:defaultLocale > lan:language` et `mdb:otherLocale > lan:language` |
-| Optionnel | URL de téléchargement | `dcat:downloadURL` | `mdb:distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > cit:linkage` *(si le protocole commence par « WWW:DOWNLOAD »)* |
-| Optionnel | Statut d'accessibilité | `adms:status` | *Dérivé de la conformité du dataset* |
+| URL de la distribution | `dcat:accessURL` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > CI_OnlineResource` | **Obligatoire** |
+| Description de la distribution | `dct:description` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.description` | Optionnel |
+| Format de la distribution | `dct:format` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.distributionFormat` | Optionnel |
+| Disponibilité de la distribution | `dcatap:availability` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.status > MD_ProgressCode` | Optionnel |
+| *Licence de la distribution* | `dct:license` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.resourceConstraints > CHE_MD_LegalConstraints.otherConstraints` | Optionnel (Relation) |
 
-## I.3 Éléments du Catalogue
+## I.3 DCAT-AP Service
 
-Le Catalogue (Catalog) regroupe les métadonnées au niveau du système de publication des données.
-
-| Statut | Élément Catalogue | Propriété RDF | Description |
+| Métadonnées | DCAT-AP | eCH-0271 | Statut |
 |---|---|---|---|
-| **Obligatoire** | **Titre** | `dct:title` | Nom du catalogue de données |
-| **Obligatoire** | **Description** | `dct:description` | Description du contenu et du but du catalogue |
-| **Obligatoire** | **Éditeur** | `dct:publisher` | Autorité responsable du catalogue |
-| Recommandé | Langue | `dct:language` | Langues principales du catalogue |
-| Recommandé | Licence | `dct:license` | Licence générale des données du catalogue |
-| Optionnel | URL d'accès | `dcat:homepage` | Adresse web du catalogue |
-| Optionnel | Lien vers les données | `dcat:dataset` | *Référence aux datasets du catalogue* |
-| Optionnel | Thème | `dcat:theme` | Thèmes généraux du catalogue |
+| Intitulé de la ressource | `dct:title` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.citation > CI_Citation.title` | **Obligatoire** |
+| Terminaison (endpoint) du service | `dcat:endPointURL` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > CI_OnlineResource.linkage` | **Obligatoire** |
+| Organisation responsable | `dcat:contactPoint` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.pointOfContact > CI_Responsibility` *(CI_RoleCode = pointOfContact)* | Optionnel |
+| Description de la terminaison du service | `dcat:endPointDescription` | `CHE_MD_Metadata.distributionInfo > MD_Distribution.transferOptions > MD_DigitalTransferOptions.onLine > CI_OnlineResource.description` | Optionnel |
+| Catégorie thématique | `dcat:theme` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.topicCategory > MD_TopicCategoryCode` | Optionnel |
+| Mots clés | `dcat:keyword` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.descriptiveKeywords > MD_Keywords` | Optionnel |
+| Conformité du service | `dct:conformsTo` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.serviceStandard > CI_Citation` | Optionnel |
+| *Responsable de la publication* | `dct:publisher` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.pointOfContact > CI_Responsibility` *(CI_RoleCode = publisher)* | Optionnel (Relation) |
+| *Ressources sur lesquelles le service fonctionne* | `dcat:servesDataset` | `CHE_MD_Metadata.identificationInfo > SV_ServiceIdentification.operatesOn` | Optionnel (Relation) |
 
 ---
 
