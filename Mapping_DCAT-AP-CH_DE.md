@@ -4,10 +4,10 @@
 
 Nachfolgend das Mapping zwischen:
 
-- **[DCAT-AP-CH](https://www.ech.ch/de/ech/ech-0200/2.0.0)** [19] – Data Catalog Application Profile für die Schweiz (Schweizer National Open Data)
-- **[eCH-0271](https://www.ech.ch/de/ech/ech-0271)** – Schweizer Standard für Geodatenmetadaten (ISO 19115-3:2018 Swiss profile)
+- **[DCAT-AP-CH](https://www.ech.ch/de/ech/ech-0200/2.0.0)** [19] – DCAT Application Profile for Data Portals in Switzerland (eCH-0200)
+- **[eCH-0271](https://www.ech.ch/de/ech/ech-0271)** – Schweizer Profil für Geometadaten (basiert auf dem Standard ISO 19115-3:2018 Geographic information -- Metadata)
 
-Dieses Mapping basiert auf der Transformationsdatei **dcat-ap-ch-core-dataset.xsl**, die ISO 19115-3-Metadaten (eCH-0271) in RDF DCAT-AP-CH konvertiert.
+Dieses Mapping basiert auf der Transformationsdatei **dcat-ap-ch-core-dataset.xsl**, die eCH-0271-Metadaten (ISO 19115-3.2018.che) in RDF DCAT-AP-CH konvertiert.
 
 ### Anzeigekonventionen
 
@@ -29,7 +29,7 @@ Ein Dataset ist die zentrale Ressource in DCAT-AP-CH. Dieser Abschnitt zeigt, wi
 | Eindeutiger Ressourcenbezeichner | `dct:identifier` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.identifier > MD_Identifier.code` | **Verpflichtend** |
 | Kategorie | `dcat:theme` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.topicCategory > MD_TopicCategoryCode` | **Verpflichtend** |
 | Schlagwort | `dct:keyword` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.descriptiveKeywords > MD_Keywords` | Optional |
-| Startseite | `dcat:landingPage` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.onLineResource > CI_OnlineResource.linkage` | Optional |
+| Startseite | `dcat:landingPage` | `1) CHE_MD_Metadata.distributionInfo > ... > MD_DigitalTransferOptions.onLine > CI_OnlineResource.linkage` *(erste Ressource mit Protokoll beginnend mit `WWW:LINK`)*; andernfalls `2) mdb:contact > ... > cit:onlineResource > CI_OnlineResource.linkage` *(erste `WWW:LINK`-Ressource)* | Optional |
 | Sprachen | `dct:language` | `mdb:defaultLocale > lan:language` und `mdb:otherLocale > lan:language` | Optional |
 | Veröffentlichungsdatum | `dct:issued` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.date` *(CI_DateTypeCode = publication oder creation)* | **Verpflichtend** |
 | Aktualisierungsdatum | `dct:modified` | `CHE_MD_Metadata.identificationInfo > CHE_MD_DataIdentification.citation > CI_Citation.date` *(CI_DateTypeCode = revision)* | **Verpflichtend** |
@@ -38,7 +38,7 @@ Ein Dataset ist die zentrale Ressource in DCAT-AP-CH. Dieser Abschnitt zeigt, wi
 | Aktualisierungshäufigkeit | `dct:accrualPeriodicity` | `mdb:identificationInfo > maintenanceInformation > MD_MaintenanceInformation.maintenanceAndUpdateFrequency` | Optional |
 | *Distribution* | `dcat:distribution` | `CHE_MD_Metadata.distributionInfo` | **Verpflichtend** (Beziehung) |
 | Beziehung zu anderen Ressourcen | *`dcat:qualifiedRelation`* | *Zugehörige Beziehungen im Katalog* | Optional |
-| Konformität mit Standards | `dct:conformsTo` | `mdb:identificationInfo > spatialRepresentationInfo > MD_SpatialRepresentation` | Optional |
+| Konformität mit Standards | `dct:conformsTo` | `mrc:featureCatalogueCitation > ... > cit:onlineResource > CI_OnlineResource.linkage` | Optional |
 
 ## J.2 DCAT-AP-CH Distribution
 
